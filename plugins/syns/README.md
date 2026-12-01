@@ -1,6 +1,6 @@
 # `syns` plugin (Codex)
 
-Two lifecycle hooks. The plugin ships no skill: setting up Syns is [syns.app/skill.md](https://syns.app/skill.md), which any agent reads with nothing installed.
+Two lifecycle hooks. The plugin ships no skill: how Syns works, and how to build pages for syns.dev, is `syns guide`, which any agent runs with the CLI alone.
 
 | Surface | Action |
 |:--|:--|
@@ -15,8 +15,8 @@ Each hook is one command line in `hooks/hooks.json`, with no script behind it. I
 
 | `syns` exits | `SessionStart` | `Stop` |
 |:--|:--|:--|
-| `0`: synced, no changes, or not a Syns folder | nothing | nothing |
-| `4`: resolution required | the CLI's instruction becomes developer context, asking Codex to finish the resolution before new work | exit `2`: the turn continues with the CLI's instruction |
+| `0`: synced, no changes, or not a Syns folder | in a Syns folder, one line naming `syns guide` becomes developer context; elsewhere nothing | nothing |
+| `4`: resolution required | the CLI's instruction becomes developer context, asking Codex to finish the resolution before new work, then the line naming `syns guide` | exit `2`: the turn continues with the CLI's instruction |
 | `3`: server unreachable | a warning that the next hook retries | the same warning |
 | `5`: attention required | a warning to see `syns status` and `syns resolution show` | the same warning |
 | anything else: a credential, permission or validation refusal | a warning to run `syns pull` and see why | a warning to run `syns sync` and see why |
@@ -33,7 +33,7 @@ Codex gives hooks no way to set the agent's own environment. A `syns resolution 
 
 ## Trust the hooks
 
-Codex skips plugin-bundled hooks until you review and trust them. After enabling or updating the plugin, run `/hooks` in Codex to review and trust the `SessionStart` and `Stop` hooks. A hook whose command changed must be trusted again, or it silently stops running. For one-off automation you can instead start Codex with `--dangerously-bypass-hook-trust`. Disable all hooks globally with `[features] hooks = false` in `config.toml`.
+Codex skips plugin-bundled hooks until you review and trust them. After enabling or updating the plugin, run `/hooks` in Codex to review and trust the `SessionStart` and `Stop` hooks. Codex binds that trust to the contents of the whole plugin, so any update of the plugin, whatever it changes, makes every hook wait for approval again: until you approve them in `/hooks`, nothing pulls or syncs, and nothing tells the agent. For one-off automation you can instead start Codex with `--dangerously-bypass-hook-trust`. Disable all hooks globally with `[features] hooks = false` in `config.toml`.
 
 ## Requirements
 
@@ -43,7 +43,7 @@ Codex skips plugin-bundled hooks until you review and trust them. After enabling
 ## Behavior contract
 
 - **Outside Syns repos: silent no-op.** No output, exit 0.
-- **A successful pull or sync prints nothing.**
+- **A successful pull or sync prints nothing** but, in a Syns folder, one line naming `syns guide`, and only where the CLI has that command.
 - **Only a resolution continues the turn.** Every other failure is a warning, and the turn ends normally.
 - **Stop is per-turn.** Each turn publishes what the folder holds at that moment, edits from other writers included; a turn that changed nothing publishes nothing.
 - **`SYNS_PUSH_MESSAGE` is no longer read.** `syns sync` takes no commit message.

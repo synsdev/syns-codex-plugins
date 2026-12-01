@@ -4,6 +4,17 @@ All notable changes to `syns-codex-plugins` are documented here. The format foll
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-01
+
+### Added
+
+- In a Syns folder, the session start adds one line to Codex's developer context: "This folder is a Syns workspace, shown on syns.dev. Before you build or change its pages, run `syns guide`." It comes after a pull that lands, and after the resolution instruction when one is pending. Outside a Syns folder, and with a CLI that has no `syns guide`, nothing is added. `syns upgrade` brings the command.
+
+### Changed
+
+- **Run `/hooks` and approve the `SessionStart` and `Stop` hooks again after this update.** Codex binds hook approval to the contents of the whole plugin, so after any update of it every hook, sync included, stops silently until you approve them again. Until then nothing pulls or syncs.
+- `plugins/syns/.codex-plugin/plugin.json` says 0.6.0; it had stayed at 0.4.0 through 0.5.0.
+
 ## [0.5.0] — 2026-10-11
 
 ### Removed
