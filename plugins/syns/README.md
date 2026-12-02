@@ -39,6 +39,7 @@ Codex skips plugin-bundled hooks until you review and trust them. After enabling
 
 - Syns CLI 0.3.0 or newer (`syns upgrade`).
 - macOS and Linux. The hook lines are POSIX shell, run through `$SHELL -lc`.
+- The hooks find `syns` on your `PATH`, else where the installer puts it: `$SYNS_INSTALL_DIR/bin`, `$CARGO_HOME/bin` (or `~/.cargo/bin`), then `~/.local/bin`. So a session started from a shell opened before the install still pulls and syncs.
 
 ## Behavior contract
 
@@ -50,5 +51,5 @@ Codex skips plugin-bundled hooks until you review and trust them. After enabling
 
 ## Known limitations
 
-- **First-run install activates next session.** `install.syns.dev/install.sh` edits your shell rc rather than the running process environment. A freshly installed `syns` is therefore not on `PATH` within the same session: the first session's hooks silently no-op, and `syns` works from the next session onward.
+- **The agent's own shell finds a fresh install only from a new shell.** `install.syns.dev/install.sh` puts `syns` on `PATH` by editing your shell rc, which only shells opened later read. The hooks find it anyway, from the session that installed it, but Codex gives hooks no way to change the agent's own environment: a `syns` command Codex runs itself works once Codex starts from a shell opened after the install.
 - Codex launches a group's hooks concurrently, so `SessionStart` installs and pulls in one command to keep that order.

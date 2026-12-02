@@ -1,6 +1,6 @@
 {
   "name": "syns",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Pull on Codex session start and sync on every turn-stop, continuing the agent only when a resolution is required.",
   "author": {
     "name": "Bartosz Sojka",

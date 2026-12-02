@@ -4,6 +4,16 @@ All notable changes to `syns-codex-plugins` are documented here. The format foll
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-02
+
+### Fixed
+
+- A session started from a shell opened before the Syns CLI was installed pulls and syncs again. The hooks used to look for `syns` only on that shell's `PATH`, so they did nothing, silently, and each session start ran the installer again. They now look where the installer puts it when it is not on `PATH`: `$SYNS_INSTALL_DIR/bin`, `$CARGO_HOME/bin` (or `~/.cargo/bin`), then `~/.local/bin`, and the session that installs the CLI uses it at once. A `syns` command Codex runs itself still needs a shell opened after the install: Codex gives hooks no way to change the agent's environment.
+
+### Changed
+
+- **Run `/hooks` and approve the `SessionStart` and `Stop` hooks again after this update.** Codex binds hook approval to the contents of the whole plugin, so after any update of it every hook, sync included, stops silently until you approve them again. Until then nothing pulls or syncs.
+
 ## [0.6.0] — 2026-12-01
 
 ### Added
