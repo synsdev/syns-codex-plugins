@@ -16,12 +16,13 @@ same behavior, adapted to Codex's hook contract.
 
 ```bash
 codex plugin marketplace add synsdev/syns-codex-plugins
+codex plugin add syns@syns-codex-plugins
 ```
 
-Then enable the `syns` plugin from the plugin directory and restart Codex. Codex
-skips plugin-bundled hooks until you trust them. Run `/hooks` to review and trust
-the plugin's `SessionStart` and `Stop` hooks, and do it again after an update that
-changes them. The `syns` plugin needs the Syns CLI 0.3.0 or newer. See the
+This installs and enables the `syns` plugin; restart Codex. Codex skips
+plugin-bundled hooks until you trust them. Run `/hooks` to review and trust the
+plugin's `SessionStart` and `Stop` hooks, and do it again after every update of
+the plugin. The `syns` plugin needs the Syns CLI 0.3.0 or newer. See the
 [plugin README](./plugins/syns) for the full behavior contract.
 
 ## Development
